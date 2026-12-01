@@ -29,20 +29,48 @@ class BankAccount {
         // Constructor
         BankAccount(int accountNumber, const string &holderName, double initialBalance) {
             // TODO: Initialize member variables
+
+            this->accountNumber=accountNumber;
+            this->holderName=holderName;
+            balance=initialBalance;
         }
 
         // Member functions
         // TODO: Implement member functions for deposit, withdraw, and check balance
+
+        void deposit(double amount){
+            if(amount>0){
+                balance+=amount;
+            }else{
+                cout << "Invalid deposit amount!" << endl;
+            }
+        }
+
+        void withdraw(double amount){
+            if(balance>=amount && amount>0){
+                balance-=amount;
+            }else{
+                cout << "There is not enough balance to withdraw!!!" << endl;
+            }
+        }
+
+        double check_balance(){
+            return balance;
+        }
+
+
+        void display_balance(){
+            cout<<"Balance is:  "<<balance<<endl;
+        }
+
+
 };
 
 
 
 int main() {
-
-    // TODO: Create an instance of the BankAccount class
-    // TODO: Test the deposit, withdraw, and check balance operations
-
-    /*
+    
+        /*
         You need to complete the implementation of the BankAccount class by:
 
         1. Initializing the member variables in the constructor.
@@ -50,11 +78,30 @@ int main() {
         3. Testing the functionality of your class in the main function by creating an instance 
         of BankAccount and performing deposit, withdrawal, and balance checks.
         
-        Remember to enforce encapsulation by keeping the member variables private and providing public member functions to access and modify them.
+        Remember to enforce encapsulation by keeping the member variables private and providing public member functions 
+        to access and modify them.
 
         This exercise will help you practice encapsulation and understand how to hide 
         implementation details while exposing a controlled interface to the users of your class!
     */
+
+
+
+    // TODO: Create an instance of the BankAccount class
+    BankAccount candiate1(36,"Ismayil",6500);
+
+    // TODO: Test the deposit, withdraw, and check balance operations
+    
+    candiate1.withdraw(250);
+    
+    candiate1.deposit(551);
+
+    candiate1.check_balance();
+
+    //Display Balance:
+    candiate1.display_balance();
+
+
 
     return 0;
 }

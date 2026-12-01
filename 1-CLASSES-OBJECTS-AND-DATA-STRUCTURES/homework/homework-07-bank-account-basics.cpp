@@ -35,24 +35,86 @@ using namespace std;
     Solution 
 */
 class BankAccount {
-}
+    private:
+    int accountNumber;
+    double balance;
+    static int count;
 
+    public:
+
+
+    BankAccount(int accountNumberP, double balanceP=0){
+        accountNumber=accountNumberP;
+        balance=balanceP;
+        cout << "Constructor called for Account "<<++count<< " number: "<< accountNumber<< endl;
+    }
+
+    ~BankAccount(){
+
+        cout << "Account " << accountNumber << " is closed." << endl;
+
+        count--;
+
+        if(count==0){
+        cout << "All BankAccount objects are destroyed." << endl;}
+    }
+
+
+    void deposit(double amount){
+        if(amount>0){
+            balance+=amount;
+            cout<<"You deposited "<<amount<< " GBP to your Account: "<<accountNumber<<endl;
+
+        }else{
+            cout<<"The amount is invalid.";
+        }
+    };
+
+    void withdraw(double amount){
+        if(amount<=0){
+            cout<<"The amount is invalid.";
+        }
+        else if(amount<=balance){
+            balance-=amount;
+            cout<<"You withdrew "<<amount<< " GBP from your Account: "<<accountNumber<<endl;
+            cout<<"Your balance is "<<balance<<" GBP, currently."<<endl;
+        }else{
+            cout<<"You do not have enough balance to withdraw "<<amount<< " GPB from your Account."<<endl;
+        }
+    }
+
+
+    double getBalance()const{
+        return balance;
+    };
+
+
+};
+
+int BankAccount::count = 0;
 
 int main() {
 
+    system("clear");
     /*      Example usage:     */ 
 
     BankAccount account1(12345); // Account 1 created
     BankAccount account2(67890); // Account 2 created
 
-    account1.deposit(1000);
-    account2.deposit(500);
+    account1.deposit(2000);
+    account2.deposit(1500);
+
+
+    account1.withdraw(200);  
+    account2.withdraw(700);  
 
     cout << "Balance of account 1: " << account1.getBalance() << endl;
     cout << "Balance of account 2: " << account2.getBalance() << endl;
 
-    // Account 1 closed (when account1 goes out of scope)
+    
     // Account 2 closed (when account2 goes out of scope)
+    // Account 1 closed (when account1 goes out of scope)
+    
 
     return 0;
 }
