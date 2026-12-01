@@ -28,12 +28,54 @@ using namespace std;
 
 /* Solution */
 
+class MathOperations{
+    private:
+        int val;
 
+    public:
+        MathOperations(){
+            val=100;
+        }
+
+        MathOperations(int val){
+        this->val=val;
+        }
+
+        MathOperations& add(int val){
+            this->val+=val;
+            return *this;
+        }
+
+        MathOperations& subtract(int val){
+            this->val-=val;
+            return *this;
+        }
+
+        MathOperations& multiply(int val){
+            this->val*=val;
+            return *this;
+        }
+
+        MathOperations& divide(int val){
+            if(val!=0){
+                this->val/=val;}
+            else if(val==0){
+                cout<<"Value cannot be devided by zero!"<<endl;
+            }
+            return *this;
+        }
+
+        int getResult(){
+            // cout<<val<<endl;
+            return val;
+        }
+};
 
 
 int main() {
 
-    /*      Example usage:     */
+    /*Example usage:*/
+    system("clear");
     MathOperations math(10);
     
     math.add(5).subtract(2).multiply(3).divide(4);
