@@ -22,9 +22,11 @@ using namespace std;
         BankAccount* accounts: A pointer to an array of BankAccount objects.
         int numAccounts: An integer representing the number of accounts in the bank.
     It should also have the following public member functions:
-        Bank(int num): A constructor that takes the number of accounts as a parameter and dynamically allocates memory for the accounts.
+        Bank(int num): A constructor that takes the number of accounts as a parameter and dynamically allocates
+        memory for the accounts.
         ~Bank(): A destructor that frees the dynamically allocated memory for the accounts.
-        void performTransactions(): A function that performs some transactions (e.g., deposits and withdrawals) on the bank accounts.
+        void performTransactions(): A function that performs some transactions (e.g., deposits and withdrawals) 
+        on the bank accounts.
         void displayAllBalances(): A function that displays the balances of all the bank accounts.
 
     Instructions:
@@ -46,15 +48,96 @@ using namespace std;
 */
 
 
-/* 
-    Solution 
-*/
+class BankAccount{
+
+    private:
+        int accountNumber;
+        double balance;
+
+    public:
+        BankAccount(){
+            accountNumber=3475123;
+            balance=0;
+            cout << "Default Constructor: BankAccount created." << endl;
+        }
+        BankAccount(int accountNumber){
+            this->accountNumber=accountNumber;
+            // this->balance=balance;
+            balance = 0;
+            cout << "Constructor: BankAccount created." << endl;
+        }
+
+        ~BankAccount() {
+            cout << "Destructor: BankAccount destroyed." << endl;
+        }
+        
+        void deposit(double amount){
+            if(amount<=0){
+                cout<<"Invalid amount"<<endl;
+
+            }else if(amount>0){
+                balance+=amount;
+                cout<<amount<<"GBP deposited to the balance"<<endl;
+            }
+        }
+
+        void withdraw(double amount){
+            if(amount<=0){
+                cout<<"Invalid amount"<<endl;
+            }else if(amount<=balance){
+                balance-=amount;
+                cout<<amount<<"GBP withdrawed from the balance"<<endl;
+            }else if(amount>balance){
+                cout<<"You do not have enough balance."<<endl;
+            }
+        }
+
+        void displayBalance()const{
+            cout<<balance<<endl;
+        }
+    };
+
+
+    class Bank{
+        private:
+        BankAccount* accounts;
+        int numAccounts;
+
+        public:
+        Bank(int num){
+
+            numAccounts=num;
+            accounts = new BankAccount[numAccounts];
+            cout << "Constructor called. Bank. Memory Filled." << endl;
+        }
+
+        ~Bank(){
+            delete[] accounts;
+            cout << "Destructor called. Bank. Memory freed!" << endl;
+        }
+
+        void performTransactions() {
+            accounts[0].deposit(1000);
+            accounts[1].deposit(500);
+            accounts[2].deposit(200);
+            accounts[2].withdraw(50);
+        }
+
+        void displayAllBalances() const {
+            for (int i = 0; i < numAccounts; i++) {
+                cout << "Account " << i + 1 << " balance: ";
+                accounts[i].displayBalance();
+            }
+        }
+    };
 
 
 
 int main() {
 
     /*      Example usage:     */
+
+
     Bank bank(3);
 
     bank.performTransactions();
