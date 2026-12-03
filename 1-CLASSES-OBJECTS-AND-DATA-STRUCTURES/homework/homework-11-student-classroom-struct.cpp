@@ -23,9 +23,13 @@ using namespace std;
 */
 
 
-/* Solution */
+
 struct Student {
-    // Complete the code
+    string name;
+    int rollNumber;
+    float mathMarks;
+    float physicsMarks;
+    float chemistryMarks;
 };
 
 class Classroom {
@@ -33,7 +37,28 @@ class Classroom {
         vector<Student> students;
 
     public:
-        // Complete the code
+        
+        void addStudent(Student student){
+            students.push_back(student);
+            
+        }
+
+    void displayStudents(){
+        for(int i = 0; i < students.size(); ++i){
+            cout << "Name: " << students[i].name << endl;
+            cout << "Roll Number: " << students[i].rollNumber << endl;
+            cout << "Maths Marks: " << students[i].mathMarks << endl;
+            cout << "Physics Marks: " << students[i].physicsMarks << endl;
+            cout << "Chemistry Marks: " << students[i].chemistryMarks << endl;
+            cout << "---------------------------------------------------------"<<endl;
+        }
+    }
+
+    void displayAverageMarks(){
+        for(int i = 0; i < students.size(); ++i){
+            cout <<"Average Mark of Student "<<i+1<<": "<<(students[i].mathMarks+students[i].physicsMarks+students[i].chemistryMarks)/3<<endl;
+        }
+    }
 };
 
 
