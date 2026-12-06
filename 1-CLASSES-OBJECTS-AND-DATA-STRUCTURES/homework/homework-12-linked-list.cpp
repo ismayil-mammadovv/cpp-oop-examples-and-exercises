@@ -156,6 +156,15 @@ using namespace std;
             
         };
 
+
+// Exercise from homework 13: 5. Add a "getHead" member function to the "LinkedList" class, 
+// which returns the head node pointer.
+
+    Node* getHead(){
+        return head;
+    }
+
+
 // 4. Implement a member function in the LinkedList class called insert, 
 // which takes a value as a parameter and inserts a new node with that value at the beginning of the list.
 
@@ -275,7 +284,7 @@ using namespace std;
 
         ~LinkedList(){
             Node* current=head;
-            
+
             cout << "Destructor:" << endl;
 
             while (current != nullptr) {

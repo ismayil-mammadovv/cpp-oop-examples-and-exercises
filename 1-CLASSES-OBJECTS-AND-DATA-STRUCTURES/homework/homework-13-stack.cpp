@@ -1,16 +1,18 @@
 #include "LinkedList.h"
-#include "LinkedList.h"
+
 
 /*
     Definition of Stack:
 
     A stack is a linear data structure that follows the Last-In-First-Out (LIFO) principle. 
-    It is an abstract data type with a collection of elements in which elements are added and removed from only one end, 
+    It is an abstract data type with a collection of elements in which elements are added and 
+    removed from only one end, 
     known as the "top" of the stack.
 
     In a stack, the element that is added last is the first one to be removed. 
     This behavior is similar to a stack of objects, where you can only add or remove items from the top of the stack. 
-    Due to its LIFO nature, a stack can be visualized as a vertical stack of items, where you can only access the topmost item.
+    Due to its LIFO nature, a stack can be visualized as a vertical stack of items, where you can only
+     access the topmost item.
 
     The two primary operations performed on a stack are:
     1. Push: Adds an element to the top of the stack.
@@ -56,14 +58,127 @@
     
     10. Implement a "destructor" for the LinkedListStack class that deletes all the nodes in the stack.
 
-    11. Test your implementation by creating an instance of the LinkedListStack class, pushing several values onto the stack, 
-    and then performing pop, peek, isEmpty, size, and destructor operations to verify the correctness of the stack behavior.
+    11. Test your implementation by creating an instance of the LinkedListStack class, pushing several values 
+    onto the stack, 
+    and then performing pop, peek, isEmpty, size, and destructor operations to verify the correctness of 
+    the stack behavior.
 
     [Stack use cases]: https://www.enjoyalgorithms.com/blog/application-of-stack-data-structure-in-programming
 */
 
 
 /*  Solution  */
+
+
+// 1. Once the "LinkedList" class is implemented and tested, use it to build the "LinkedListStack" class. 
+
+// 2. Define a class called "LinkedListStack" that represents the stack using a linked list. 
+// The class should have a private member to store the top node pointer.
+
+class LinkedListStack{
+private:
+    LinkedList list;
+    Node* top;
+    
+
+// 3. Implement a constructor for the LinkedListStack class that initializes the top pointer to nullptr, 
+// indicating an empty stack.
+public:
+
+    LinkedListStack(){
+        top=nullptr;
+    }
+
+
+// 4. Implement a member function in the LinkedListStack class called "push", 
+// which takes a value as a parameter and pushes (inserts) that value onto the top of the stack.
+
+LinkedListStack& push(int data) {
+    list.insert(data);
+    top = list.getHead();
+
+    return *this;
+}
+
+// 5. Add a "getHead" member function to the "LinkedList" class, which returns the head node pointer.
+
+// 6. Implement a member function in the LinkedListStack class called "pop", 
+// which removes and returns the value from the top of the stack. 
+// If the stack is empty, return a special value or throw an exception to indicate an underflow condition.
+
+LinkedListStack& pop() {
+    if (isEmpty()) {
+        cout << "Nothing to pop!" << endl;
+        return *this;
+    }
+
+    int value = top->data;
+
+    list.remove(value);
+
+    top = list.getHead();
+
+    return *this;
+}
+
+
+// 7. Implement a member function in the LinkedListStack class called "peek", 
+// which returns the value from the top of the stack without removing it. 
+// If the stack is empty, return a special value or throw an exception to indicate an underflow condition.
+
+int peek() const {     // Burada "const" compiler-ə bildirir ki, funksiya obyektin member dəyişənlərini dəyişdirməməlidir.
+    if (top == nullptr) {
+        cout << "Nothing to peek." << endl;
+        return -1;
+    }
+    int value = top->data;
+    cout << "Peek: [" << value << " | " << top->next << "]" << endl;
+    return value;
+}
+
+// 8. Implement a member function in the LinkedListStack class called "isEmpty", 
+// which checks if the stack is empty and returns a boolean value accordingly.
+
+bool isEmpty()const{
+    if (top == nullptr) {
+        return true;
+    }
+    return false;
+
+}
+
+// 9. Implement a member function in the LinkedListStack class called "size", 
+// which returns the number of elements currently in the stack.
+  
+int size()const{
+    int count =0;
+    const Node* current = top;
+
+    while(current!=nullptr){
+        count++;
+        current=current->next;
+
+    }
+    return count;
+}
+// 10. Implement a "destructor" for the LinkedListStack class that deletes all the nodes in the stack.
+
+    ~LinkedListStack() = default;
+
+
+void displayStack() {
+    if (isEmpty()) {
+        cout << "Stack is empty!" << endl;
+        return;
+    }
+
+    cout << "Display Stack: ";
+    list.display();
+}
+
+
+
+};
 
 
 
