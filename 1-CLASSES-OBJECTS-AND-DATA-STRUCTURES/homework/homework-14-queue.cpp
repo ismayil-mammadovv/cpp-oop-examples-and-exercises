@@ -1,6 +1,9 @@
+#include "LinkedList.h"
+
 #include <iostream>
 
 using namespace std;
+#include <stdexcept>
 
 /*
 
@@ -24,7 +27,8 @@ using namespace std;
 
     Queues can be implemented using various data structures such as arrays, 
     linked lists, or even built-in collections in programming languages. 
-    The choice of implementation depends on the specific requirements and constraints of the application.
+    The choice of implementation depends on the specific requirements and 
+    constraints of the application.
 
     [Application of Queues]
     Queues have many practical use cases in computer science and everyday programming. 
@@ -73,7 +77,81 @@ using namespace std;
 
 
 /*  Solution  */
+class Queue{
+    private:
+    LinkedList list;
+    Node* front;
+    Node* rear;
 
+
+    public:
+
+    Queue(){
+        front=nullptr;
+        rear=nullptr;
+    };
+
+    // 1. Enqueue: Add an element to the rear of the queue.
+
+    void enqueue(int data){
+
+        list.append(data);
+
+    }
+
+    // 2. Dequeue: Remove and return the front element of the queue.
+
+    int dequeue(){
+
+        front=list.getHead();
+        if(front==nullptr){
+            throw std::underflow_error("Queue is empty!");
+        }
+        int data=front->data;
+        list.remove(front->data);
+
+        return data;
+
+    }
+
+// 3. Peek/Front: Returns the front element of the queue without removing it.
+
+int peek(){
+    front=list.getHead();
+    
+    if(front==nullptr){
+            throw std::underflow_error("Queue is empty!");
+        }
+
+    return front->data;
+
+}
+
+
+
+// 4. IsEmpty: Check if the queue is empty.
+
+bool isEmpty(){
+    front=list.getHead();
+        if(front==nullptr){
+            return true;
+        }
+    return false;
+}
+
+// 5. Size: Return the number of elements currently in the queue.
+
+int size(){
+int count=0;
+ Node* current=list.getHead();
+ while(current!=nullptr){
+    count++;
+    current=current->next;
+ }
+ 
+ return count;
+}
+};
 
 
 int main() {
