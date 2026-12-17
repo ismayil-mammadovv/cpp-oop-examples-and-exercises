@@ -41,13 +41,68 @@ using namespace std;
         void ReviewGrades(): Outputs a message indicating that the teacher is reviewing grades, along with the teacher's name and grades.
 */
 
-/*    Solution    */
+/*    Solution        
+    1. Person Class:
+        The Person class will serve as the base class for all individuals in the school.
+        It will have three protected member variables:
+        name (string): Stores the name of the person.
+        age (int): Stores the age of the person.
+        grades (int): Stores the grades of the person.
+        It will have a constructor that takes the name, age, and grades as parameters and 
+        initializes the corresponding member variables.
+        It will have a public member function:
+        int GetGrades() const: Returns the grades of the person.*/
+
+class Person{
+    protected:
+    string name;
+    int age;
+    int grades;
+
+    public:
+    int GetGrades()const{
+        return grades;
+    }
+
+    Person(string nameP, int ageP, int gradesP){
+        name=nameP;
+        age=ageP;
+        grades=gradesP;
+    }
 
 
+};
+
+/*
+    2. Teacher Class (Derived from Person):
+        The Teacher class will inherit from the Person class.
+        It will have a constructor that takes name, age,
+        and grades as parameters and passes them to the base class constructor.
+        It will have a public member function:
+        void ReviewGrades(): Outputs a message indicating that the teacher is reviewing grades, 
+        along with the teacher's name and grades.
+*/
+
+class Teacher: public Person{
+
+
+
+public:
+    void ReviewGrades()const{
+        cout<<"Teacher name: "<<name<<endl; 
+        cout<<"Grades: "<<grades<<endl;
+        cout<<"Age: "<<age<<endl;
+    }
+    
+    Teacher(string nameP, int ageP, int gradesP)
+        : Person(nameP, ageP, gradesP)
+    {}
+
+};
 
 
 int main() {
-
+    system("clear");
     /*      Example usage:     */
     Teacher teacher("Ms. Johnson", 35, 5);
     teacher.ReviewGrades();  // Accesses grades directly for review
