@@ -28,7 +28,8 @@ using namespace std;
     Note! ~ Make displayInfo method "virtual" in parent class,
     which is the part of polymorphism that will be described in the next chapter.
 
-    ~ "virtual void displayInfo() {...}" - Virtual methods will be described broadly in the next chapter.
+    ~ "virtual void displayInfo() {...}" - Virtual methods will be described broadly in 
+    the next chapter.
 
     2. Derive two classes Book and DVD from the LibraryItem base class. 
         Add the following attributes and methods to each derived class:
@@ -53,13 +54,114 @@ using namespace std;
 */
 
 
-/* Solution */
+/* Solution 
+    1. Create a base class called LibraryItem with the following attributes and methods:
+            Attributes: title, authorOrDirector, publicationYear
+            Methods: displayInfo() - Display the common attributes of the library item.
+    
+    Note! ~ Make displayInfo method "virtual" in parent class,
+    which is the part of polymorphism that will be described in the next chapter.
+
+    ~ "virtual void displayInfo() {...}" - Virtual methods will be described broadly in 
+    the next chapter.*/
 
 
+    class LibraryItem{
+        protected:
+            string title;
+            string authorOrDirector;
+            int publicationYear;
+        public:
+
+            virtual void displayInfo() {
+                cout << "Title: " << title << endl;
+                cout << "Author/Director: " << authorOrDirector << endl;
+                cout << "Publication Year: " << publicationYear << endl;
+            }
+
+            LibraryItem(string titleP,string authorOrDirectorP, int publicationYearP):
+            title(titleP),authorOrDirector(authorOrDirectorP),publicationYear(publicationYearP){};
+    };
+
+
+
+    /*
+    2. Derive two classes Book and DVD from the LibraryItem base class. 
+        Add the following attributes and methods to each derived class:
+            Book class:
+                Additional attribute: isbn
+                Additional method: displayInfo() - Override the base class method to include ISBN.
+            DVD class:
+                Additional attribute: runtime
+                Additional method: displayInfo() - Override the base class method to include runtime.
+*/
+
+    class Book: public LibraryItem{
+        private:
+            string isbn;
+
+        public:
+
+        void displayInfo() {
+            LibraryItem::displayInfo();
+            cout << "ISBN: " << isbn << endl;
+        }
+
+        Book(string titleP,string authorOrDirectorP, int publicationYearP, string isbnP)
+                :LibraryItem(titleP,authorOrDirectorP,publicationYearP),isbn(isbnP){};
+    };
+
+
+    class DVD: public LibraryItem{
+        private:
+            int runtime;
+
+        public:
+
+        void displayInfo() {
+            LibraryItem::displayInfo();
+            cout << "Runtime: " << runtime << " minutes" << endl;
+        }
+
+        DVD(string titleP,string authorOrDirectorP, int publicationYearP, int runtimeP)
+                :LibraryItem(titleP,authorOrDirectorP,publicationYearP),runtime(runtimeP){};
+        };
+
+/*
+    3. Create a class called Library which can store an array/vector of pointers to 
+    LibraryItem objects. 
+    It should have the following methods:
+        addItem() - Add a new library item to the collection.
+        displayAllItems() - Display information about all items in the library.
+*/
+
+class Library{
+    private:
+    vector<LibraryItem*>items;
+
+    public:
+
+    void addItem(LibraryItem* item) {
+        items.push_back(item);
+    };
+
+
+    void displayAllItems() {
+        
+        for(int i=0; i<items.size();i++){       // Iterate through the vector
+            
+            // items[i] is a pointer to a LibraryItem object.
+            (*items[i]).displayInfo();  // or items[i]->displayInfo();
+            cout<<"------------------------"<<endl;
+        }
+    };
+
+};
 
 int main() {
 
-    /*      Example usage:     */
+    // system("clear");
+
     Library library;
 
     Book book("The Great Gatsby", "F. Scott Fitzgerald", 1925, "978-3-16-148410-0");
