@@ -109,7 +109,5 @@ int main() {
 
     // grades is not directly accessible here, as it's protected
     // cout << "Teacher's grades: " << teacher.grades << endl;
-
-
-    return 0;
+    return 0; 
 }
