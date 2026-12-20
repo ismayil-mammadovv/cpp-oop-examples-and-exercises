@@ -28,23 +28,71 @@ using namespace std;
 /* Starter Code: */
 
 class Project {
-    // ... (Same as provided code)
+    private:
+    string projectName;
+    
+    public:
+    Project(string name):projectName(name){};
+    Project()=default;
+
+
+    string getProjectName()const {
+    return projectName;
+    }
+
 };
 
 class TeamMember {
-    // ... (Same as provided code)
+    private:
+    string memberName;
+        
+    public:
+    TeamMember(string member):memberName(member){};
+    TeamMember()=default;
+
+
+    string getMemberName()const{
+        return memberName;
+    }
+
 };
 
 class Task {
-    // ... (Same as provided code)
+    private:
+    string taskName;
+        
+    public:
+    Task(string task):taskName(task){};
+    Task()=default;
+    
+    string getTaskName()const{
+        return taskName;
+    }
 };
 
 class ProjectTeamMember : public Project, public TeamMember {
-    // ... (Same as provided code)
+    public:
+    //Constructor:
+    ProjectTeamMember(string projectName, string memberName):Project(projectName),TeamMember(memberName){};
+
+    void displayProjectTeamMember() {
+    cout<<"Project: "<<getProjectName()<<endl;
+    cout<<"Team Member: "<<getMemberName()<<endl;
+
+}
+
 };
 
 class TeamMemberTask : public TeamMember, public Task {
-    // ... (Same as provided code)
+    public:
+    //Constructor:
+    TeamMemberTask(string memberName, string taskName):TeamMember(memberName),Task(taskName){};
+
+    void displayTeamMemberTask() {
+    
+    cout<<"Team Member: "<<getMemberName()<<endl;
+    cout<<"Task: "<<getTaskName()<<endl;
+    }
 };
 
 
@@ -109,12 +157,45 @@ int main() {
     /*
         Discussion Questions:
 
-        1. How does constructor chaining contribute to the efficient initialization of class attributes in an inheritance hierarchy?
+        1. How does constructor chaining contribute to the efficient initialization of class attributes 
+        in an inheritance hierarchy?
+        
+        - Constructor chaining ensures that base class attributes are initialized before the derived class constructor body executes. 
+        It also promotes code reusability and avoids redundant initialization code.
+        
         2. When designing constructors, what factors should you consider to ensure meaningful and concise parameter lists?
-        3. Explain the benefits of using access specifiers (public, protected, private) to control the visibility of class members. 
-        Provide examples of scenarios where each access specifier is suitable.
-        4. How can constructor overloading improve the usability of a class and simplify object creation for different use cases?
-        5. In the context of inheritance, how does the choice of access specifiers for inherited members influence the interaction between base and derived classes?
+        - When designing constructors, we should consider the initialization requirements of both base and derived classes. 
+        We should use meaningful parameter names, appropriate data types, and avoid unnecessary parameters.
+
+        3. Explain the benefits of using access specifiers (public, protected, private) 
+        to control the visibility of class members.Provide examples of scenarios where each access specifier is suitable.
+
+        -All three access specifiers are important for controlling access to class members and ensuring encapsulation.
+
+        -Private members can only be accessed directly within their own class. 
+        For example, private attributes can be accessed indirectly through public getters and setters.
+
+        -Protected members can be accessed within their own class and derived classes, but not from external code.
+
+        -Public members can be accessed from anywhere that has access to the object. 
+        For example, public methods can be called from the main function.
+
+
+        4. How can constructor overloading improve the usability of a class and 
+        simplify object creation for different use cases?
+        Constructor overloading improves flexibility by allowing objects to be created with different sets of parameters. 
+        For example, we can use either a default constructor or a parameterized constructor depending on our needs.
+
+        5. In the context of inheritance, how does the choice of access specifiers 
+        for inherited members influence the interaction between base and derived classes?
+
+        -Public inheritance preserves the original access levels of public and protected members.
+        Protected inheritance makes both public and protected members of the base class protected in the derived class.
+        Private inheritance makes both public and protected members of the base class private in the derived class.
+        Private members of the base class cannot be accessed directly by derived classes, regardless of the inheritance type.
+
+
+
     */
 
     return 0;
