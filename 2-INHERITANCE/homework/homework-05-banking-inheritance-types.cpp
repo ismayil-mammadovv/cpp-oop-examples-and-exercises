@@ -27,7 +27,8 @@ using namespace std;
         Add a method called makePurchase that deducts a specified amount from the balance.
     
     Part 2: Demonstration
-        1. In your main function, instantiate objects of each of the derived classes (SavingsAccount, CheckingAccount, CreditCardAccount).
+        1. In your main function, instantiate objects of each of the derived classes 
+        (SavingsAccount, CheckingAccount, CreditCardAccount).
         2. Simulate transactions using the instantiated objects: 
         Deposit and withdraw funds from each account. 
         Apply interest to the SavingsAccount.
@@ -43,9 +44,84 @@ using namespace std;
 */
 
 
-/*
-    Solution
-*/
+
+class Account{
+    private:
+    int accountNumber=0;
+    string accountHolder;
+    double  balance=0.0;
+
+    public:
+
+    Account(int accountNumberP, string accountHolderP, double  balanceP): accountNumber(accountNumberP), 
+    accountHolder(accountHolderP), balance(balanceP){};
+    Account()=default;
+
+    void deposit(double amount){
+        if(amount>0){balance+=amount;}
+        cout<<"Deposit: "<<amount<<" Balance: "<<getBalance()<<endl;
+    };
+
+void withdraw(double amount) {
+    if (amount <= balance && amount > 0) {
+        balance -= amount;
+        cout << "Withdraw: " << amount
+             << " Balance: " << balance << endl;
+    } else {
+        cout << "Insufficient Funds" << endl;
+    }
+}
+
+    double getBalance(){
+        return balance;
+    };
+
+};
+
+
+class SavingsAccount: public Account{
+
+    public:
+    SavingsAccount(int accountNumberP, string accountHolderP, double  balanceP):Account(accountNumberP, accountHolderP, balanceP){};
+
+    void applyInterest(double interest){
+        
+        deposit(getBalance()*interest);
+
+        cout<<"Interest Applied: "<<interest<<" Balance: "<<getBalance()<<endl;
+
+    }
+
+};
+
+
+
+class CheckingAccount: protected Account{
+    public:
+
+    CheckingAccount(int accountNumberP, string accountHolderP, double  balanceP):Account(accountNumberP, accountHolderP, balanceP){};
+
+
+    void applyMonthlyFee(double fee){
+        withdraw(fee);
+
+        cout<<"Monthly Fee Applied: "<<fee<<" Balance: "<<getBalance()<<endl;
+    };
+};
+
+
+class CreditCardAccount : private Account {
+    public:
+         CreditCardAccount(int accountNumberP, string accountHolderP, double  balanceP):Account(accountNumberP, accountHolderP, balanceP){};
+
+
+        void makePurchase(double amount) {
+            withdraw(amount);
+
+        cout<<"Purchase Made: Amount: "<<amount<<" Balance: "<<getBalance()<<endl;
+        }
+};
+
 
 
 int main() {
