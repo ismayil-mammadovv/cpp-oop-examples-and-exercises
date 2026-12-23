@@ -46,22 +46,91 @@ using namespace std;
 
 // Solution:
 
+/*
+    2. Define a base class Shape with the following properties and methods:
+        Properties:
+        name (string): The name of the shape.
+        Methods:
+        virtual void draw(): A virtual function that prints a message indicating that a shape is being drawn.
+        The message should include the shape's name.*/
+
+
+class Shape{
+    private:
+    string name;
+
+    public:
+    Shape(string nameP):name(nameP){};
+
+    virtual void draw(){
+        cout<<"Shape is drawn. Its name is: "<<name<<endl;
+    }
+    };
+
+/*
+    3. Create two derived classes, Circle and Rectangle, that inherit from the Shape class. 
+    Each derived class should have its own specific properties and methods:
+        Circle:
+        Properties:
+        radius (double): The radius of the circle.
+        Methods:
+        Override the draw() method to print a message indicating that a circle is being drawn, along with its radius.
+        Rectangle:
+        Properties:
+        length (double): The length of the rectangle.
+        width (double): The width of the rectangle.
+        Methods:
+        Override the draw() method to print a message indicating that a rectangle is being drawn, along with its length and width
+        */
+
+    class Circle: public Shape{
+        private:
+            double radius;
+
+        public:
+        Circle(string nameP, double radiusP): Shape(nameP),radius(radiusP){};
+
+        void draw() override{
+        cout<<"Circle is drawn. Its radius is: "<<radius<<endl;
+        }
+    };
+
+    class Rectangle: public Shape{
+        private:
+        double length;
+        double width;
+
+        public:
+        Rectangle(string nameP, double lengthP,double widthP): Shape(nameP),length(lengthP),width(widthP){};
+
+        void draw() override{
+        cout<<"Rectangle is drawn. Its length is: "<<length<<" and its width is: "<<width<<endl;
+
+
+    }
+    };
+
+
+/*    4. In the main() function, create instances of the Circle and Rectangle classes.
+    5. Create an array of pointers to Shape objects and store the addresses of the Circle and Rectangle objects in the array.
+    6. Use a loop to iterate through the array and call the draw() method for each object. 
+    Observe how polymorphism allows you to call the appropriate draw() method based on the actual type of the object.
+    7. Compile and run the program to verify that the correct messages are printed for each shape.
+    */
+
 
 
 int main() {
 
-    /*      Example usage:     */ 
-
     Circle circle("Circle", 5.0);
     Rectangle rectangle("Rectangle", 6.0, 4.0);
-    Triangle triangle("Triangle", 4.0, 3.0);
-    Square square("Square", 5.0);
 
-    Shape* shapes[] = { &circle, &rectangle, &triangle, &square };
+    Shape* shapes[] = { &circle, &rectangle};
 
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < 2; i++) {
         shapes[i]->draw();
     }
 
     return 0;
 }
+
