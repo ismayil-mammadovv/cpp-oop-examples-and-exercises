@@ -67,15 +67,118 @@ using namespace std;
 
 */
 
-// Solution
+
+class LibraryItem{
+    private:
+    string title;
+    int year;
+    bool isCheckedOut=false;
+
+    public:
+
+    LibraryItem(string titleP, int yearP): title(titleP), year(yearP) {};
+
+    virtual void checkout() {
+        isCheckedOut = true;
+    }
+
+    virtual void checkin() {
+        isCheckedOut = false;
+    }
+
+    virtual void displayInfo(){
+        cout<<"Title: "<<title<<endl;
+        cout<<"Year: "<<year<<endl;
+
+        if (isCheckedOut){
+            cout << "Status: Checked out" << endl;} 
+        else {
+            cout << "Status: Checked in" << endl;
+        }
+    }
+};
+
+
+class Book: public LibraryItem{
+
+    private:
+    string author;
+
+    public:
+    Book(string titleP, int yearP, string authorP): LibraryItem(titleP,yearP),author(authorP){};
+
+    void displayInfo()override{
+        LibraryItem::displayInfo();
+        cout<<"Author: "<<author<<endl;
+    }
+
+};
+
+class EBook: public LibraryItem{
+
+    private:
+    string format;
+
+    public:
+    EBook(string titleP, int yearP, string formatP): LibraryItem(titleP,yearP),format(formatP){};
+
+
+    void displayInfo()override{
+        LibraryItem::displayInfo();
+        cout<<"Format: "<<format<<endl;
+    }; 
+};
+
+
+class AudioCD: public LibraryItem{
+
+        private:
+        string artist;
+
+        public:
+        AudioCD(string titleP, int yearP, string artistP): LibraryItem(titleP,yearP),artist(artistP){};
+
+
+        void displayInfo()override{
+            LibraryItem::displayInfo();
+            cout<<"Artist: "<<artist<<endl;   
+        }
+
+    
+};
 
 
 
 int main() {
 
-    /*      Example usage:     */ 
+system("clear");
 
-    
+Book book("A1",2024,"B1");
+EBook ebook("A2",2025,"B2");
+ebook.checkout();
+
+AudioCD audioCD("A3",2026,"B3");
+
+
+LibraryItem* container []={&book,&ebook,&audioCD};
+
+    // for (int i = 0; i <=2; i++) {
+    //     container[i]->displayInfo();
+    // }
+
+
+    for (int i = 0; i < 3; i++) {
+    container[i]->checkout();
+    container[i]->displayInfo();
+
+    cout << endl;
+
+    container[i]->checkin();
+    container[i]->displayInfo();
+
+    cout << "- - - - - - - - - - " << endl;
+    }
+
 
     return 0;
-}
+};
