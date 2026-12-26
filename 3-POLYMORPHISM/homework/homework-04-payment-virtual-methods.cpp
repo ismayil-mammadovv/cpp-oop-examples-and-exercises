@@ -39,7 +39,13 @@ class Payment {
         string getCurrency() const { return currency; }
         string getStatus() const { return status; }
 
+    // 3. Update the main function to create instances of different payment methods, set payment details, 
+    // and process payments using polymorphism.
+
+
         // Decide which methods should be virtual and make them so.
+
+        virtual void pay() {}
         
 
         virtual ~Payment() {}
@@ -60,7 +66,9 @@ class CreditCardPayment : public Payment {
             setStatus("Authorized");
         }
 
-        // Override the base class method if it's virtual
+        void pay()override{
+            authorizePayment();
+        }
         
 
     private:
@@ -77,7 +85,9 @@ class DebitCardPayment : public Payment {
             setStatus("Funds Verified");
         }
 
-        // Override the base class method if it's virtual
+        void pay()override{
+            verifyFunds();
+        }
         
 
     private:
@@ -94,7 +104,9 @@ class PayPalPayment : public Payment {
             setStatus("Executed");
         }
 
-        // Override the base class method if it's virtual
+        void pay()override{
+            executePayment();
+        }
         
 
     private:
@@ -117,7 +129,7 @@ int main() {
     Payment* payments[] = { &creditCardPayment, &debitCardPayment, &payPalPayment };
 
     for (Payment* payment : payments) {
-        // Use polymorphism to process payments
+        payment->pay();
         // TODO:
     }
 
