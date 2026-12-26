@@ -39,10 +39,51 @@ using namespace std;
     Your program should demonstrate the different behaviors of these methods based on the class hierarchy.
 */
 
+  
+class BackendService{
+  public:
 
-/*  Solution:  */
+    void connect(){
+        cout<<"It is connected to a generic backend service. "<<endl;
+      };
+
+    virtual void performTask(){
+        cout<<"it's performing a generic task"<<endl;
+      };
+};
 
 
+class DatabaseService: public BackendService{
+
+  public:
+    void connect(const string& connectionString){
+      cout<<"it's connected to a database with the given connection string: "<<connectionString<<endl;
+    }
+
+
+    void performTask()override{
+      cout<<"it's performing a database-specific task. "<<endl;
+    }
+
+};
+
+
+class APIService: public BackendService{
+  
+  public:
+    void connect(const string& apiKey){
+        cout<<"Connected to API with key: "<<apiKey<<endl;
+      }
+    
+    void connect(){
+        cout<<"Connected to API without an API key."<<endl;
+      }
+
+    void performTask()override{
+        cout<<"It's performing an API-specific task. "<<endl;
+    }
+  
+};
 
 
 int main() {
