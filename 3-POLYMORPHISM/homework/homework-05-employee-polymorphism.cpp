@@ -1,6 +1,8 @@
 #include <iostream>
+#include <string>
 
-using namespace std; 
+using namespace std;
+ 
 
 
 /*
@@ -45,15 +47,64 @@ using namespace std;
 */
 
 
-/*  Solution:  */
+class Employee{
+    protected:
+        string name;
+        double baseSalary;
+    
+    public:
+        Employee(const string& nameP, double salary):name(nameP),baseSalary(salary){};
+        virtual ~Employee() = default;
+
+        virtual double calculateSalary()const{
+            return baseSalary;
+        };        //A virtual function to calculate and return the salary based on the base salary. 
+
+        virtual void display()const{};                 //A virtual function to display the employee's name and salary.
+};
 
 
+
+class Manager: public Employee{
+    private:
+        double bonus;       //representing the bonus amount.
+    
+    public:
+        Manager(const string& nameP, double salary, double bonusP): Employee(nameP,salary),bonus(bonusP){};
+        double calculateSalary()const override{
+            return baseSalary+bonus;
+        };
+
+        void display() const override{
+            cout<<"Manager: "<<name<<endl;
+            cout<<"Manager's Salary is: "<<calculateSalary()<<endl;
+        }; 
+};
+
+
+class Developer: public Employee{
+    private:
+        int numberOfProjects;           //representing the number of projects the developer has completed.
+    
+    public:
+        Developer(const string& nameP, double salary, int numberOfProjectsP): Employee(nameP,salary),numberOfProjects(numberOfProjectsP){};
+        
+        double calculateSalary()const override{
+            return baseSalary+(1000*numberOfProjects);
+            };
+
+        void display() const override{
+            cout<<"Developer: "<<name<<endl;
+            cout<<"Developer's Salary is: "<<calculateSalary()<<endl;
+        }; 
+
+};
 
 
 
 int main() {
 
-    /*  Example Usage  */
+    // system("clear");
     const int numEmployees = 3;
     Employee* employees[numEmployees];
 
@@ -62,11 +113,13 @@ int main() {
     employees[2] = new Developer("Charlie", 55000, 3);
 
     for (int i = 0; i < numEmployees; i++) {
-        
+        employees[i]->display();
     }
 
     // Clean up
+    for (int i = 0; i < numEmployees; i++) {
+        delete employees[i];
+    }
     
-
     return 0;
 }
