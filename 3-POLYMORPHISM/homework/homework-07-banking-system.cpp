@@ -40,50 +40,102 @@ using namespace std;
 
 
 class Account {
+    private:
+        int accountNumber;
+    protected:
+        double balance;
+        
     public:
-        // Constructor, virtual destructor, and methods go here
+    
+    Account(const int accountNumberP, const double balanceP):accountNumber(accountNumberP),balance(balanceP){};
+    virtual ~Account()=default;
 
+    virtual void deposit(double amount){
+
+            if(amount>0){
+                balance+=amount;
+            }else{
+                cout<<"ERROR! Invalid deposit amount!"<<endl;
+            }
+    };
+
+    virtual void withdraw(double amount){
+            if(amount<=balance && amount>0){
+                balance-=amount;
+            }else{
+                cout<<"ERROR! Insufficient balance or invalid amount!"<<endl;
+            }
+    };
+
+    virtual void displayBalance(){
+        cout<<"Current Balance: "<<balance<<endl;
+    };
         
 };
 
 
-class SavingsAccount : public Account {
-    public:
-        // Constructor and overridden methods go here
 
-        
+class SavingsAccount : public Account {
+    private:
+        double interestRate;
+   
+    public:
+
+        SavingsAccount(const int accountNumberP, const double balanceP,const double interestRateP):Account(accountNumberP,balanceP),
+            interestRate(interestRateP){};
+
+        void displayBalance()override{
+            cout<<"----------------------------------"<<endl;
+            cout<<"This is a Saving account: "<<endl;
+            Account::displayBalance();
+            cout<<"Interest Rate: "<<interestRate<<"%"<<endl;
+            };
+
+        void withdraw(double amount)override{
+            Account::withdraw(amount);
+        }
 };
 
 
 class CheckingAccount : public Account {
     public:
-        // Constructor and overridden methods go here
-
+        CheckingAccount(const int accountNumberP, const double balanceP):Account(accountNumberP,balanceP){};
         
+        void displayBalance()override{
+            cout<<"----------------------------------"<<endl;
+            cout<<"This is a Checking account: "<<endl;
+            Account::displayBalance();
+            
+        };
+        
+        void withdraw(double amount)override{
+            Account::withdraw(amount);
+        }
 };
 
 
 int main() {
-    // Create instances of SavingsAccount and CheckingAccount
-    // Deposit and withdraw funds, display balances
-    // Properly clean up objects
-
-    /*
-        Erase: 
-
+    
         // Create SavingsAccount and CheckingAccount instances
+
         Account* savings = new SavingsAccount(1001, 1000.0, 3.0); // Account Number, Initial Balance, Interest Rate
         Account* checking = new CheckingAccount(2001, 2000.0);     // Account Number, Initial Balance
-
+        
         // Deposit and withdraw funds from accounts
         
+        savings->deposit(350);
+        savings->withdraw(150);
+        checking->deposit(660);
+        checking->withdraw(110);
 
         // Display balances using polymorphism
         
+        savings->displayBalance();
+        checking->displayBalance();
 
         // Properly clean up objects
-        
-    */
+        delete savings;
+        delete checking;
 
     return 0;
 }
